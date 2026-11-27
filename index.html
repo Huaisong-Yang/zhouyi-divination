@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="占：六爻、小六壬、射覆与稿前占，查看卦辞、线索与白话建议。">
+  <title>占 · ZHAN</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="guidance.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap masthead">
+      <div class="brand"><span class="seal" aria-hidden="true">占</span><span>占 <small>ZHAN</small></span></div>
+      <span class="top-note">传统术数 <i></i> 在线推演</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span></span> 易学小馆</p>
+        <h1 id="title">占<span>。</span></h1>
+        <p class="lead">以卦观变，以象观心。</p>
+        <p class="intro-note">起一卦，猜一物，也给写论文的自己捎一句话。</p>
+      </div>
+      <svg class="hero-mark" viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="102"/>
+        <circle cx="110" cy="110" r="91" stroke-dasharray="1 5"/>
+        <circle cx="110" cy="110" r="70"/>
+        <path d="M110 2v26m0 164v26M2 110h26m164 0h26M36 36l16 16m116 116 16 16M184 36l-16 16M52 168l-16 16"/>
+        <path class="ink-mark" d="M78 88h64m-64 22h23m18 0h23m-64 22h64"/>
+        <circle class="red-mark" cx="110" cy="8" r="4"/>
+        <circle class="red-mark" cx="110" cy="212" r="3"/>
+      </svg>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="测算方式">
+      <button type="button" role="tab" id="tab-zhou" aria-controls="zhou" aria-selected="true"><span aria-hidden="true">01</span> 六爻起卦</button>
+      <button type="button" role="tab" id="tab-liu" aria-controls="liu" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span> 小六壬</button>
+      <button type="button" role="tab" id="tab-cover" aria-controls="cover" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span> 射覆</button>
+      <button type="button" role="tab" id="tab-paper" aria-controls="paper" aria-selected="false" tabindex="-1"><span aria-hidden="true">04</span> 稿前占</button>
+    </nav>
+
+    <section id="zhou" role="tabpanel" aria-labelledby="tab-zhou">
+      <div class="grid">
+        <div class="card work">
+          <div class="card-head">
+            <div><p class="eyebrow">随机起卦</p><h2>六爻起卦</h2></div>
+            <span class="counter" id="progress">0 / 6</span>
+          </div>
+          <p class="description">点击一次随机生成六条阴爻或阳爻，从初爻向上排成一卦。</p>
+          <ol class="lines" id="lines" reversed aria-label="当前卦象，从上爻至初爻"></ol>
+          <div class="actions">
+            <button class="primary" id="draw" type="button">一键起卦 <span aria-hidden="true">→</span></button>
+            <button class="quiet" id="reset" type="button" disabled>重新起卦</button>
+          </div>
+          <p class="sr-only" id="announcement" role="status"></p>
+        </div>
+        <div class="card result" id="zhou-result" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <p class="method"><strong>起卦说明</strong>　本页采用简化的阴阳随机法，每次阴阳等概率；只展示本卦，不计算动爻、变卦或纳甲。</p>
+    </section>
+
+    <section id="liu" role="tabpanel" aria-labelledby="tab-liu" hidden>
+      <div class="grid">
+        <div class="card work">
+          <div class="card-head"><div><p class="eyebrow">掌诀推演</p><h2>小六壬</h2></div></div>
+          <p class="description">先看第三宫的整体解读，再按天、地、人三个角度分别看。可按时辰起课，也可以手输或随机取三数。</p>
+          <div class="mode" role="group" aria-label="起课方式">
+            <button id="mode-time" type="button" aria-pressed="true">当前时辰</button>
+            <button id="mode-numbers" type="button" aria-pressed="false">手输三数</button>
+            <button id="mode-random" type="button" aria-pressed="false">随机三数</button>
+          </div>
+          <form id="liu-form">
+            <div class="inputs manual-inputs" id="liu-manual" hidden></div>
+            <div class="inputs" id="liu-inputs"></div>
+            <div class="actions"><button class="primary" id="cast" type="submit">按当前时辰起课 <span aria-hidden="true">→</span></button></div>
+            <p class="description mode-note" id="liu-note"></p>
+          </form>
+        </div>
+        <div class="card result" id="liu-result" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <p class="method"><strong>起课说明</strong>　按大安 → 留连 → 速喜 → 赤口 → 小吉 → 空亡循环，每步都把起点算作一。这里以第三宫总览，另把三宫依次读作天（时机）、地（条件）、人（人心与互动）。</p>
+    </section>
+
+    <section id="cover" role="tabpanel" aria-labelledby="tab-cover" hidden>
+      <div class="grid">
+        <div class="card work">
+          <div class="card-head"><div><p class="eyebrow">梅花心易</p><h2>射覆</h2></div></div>
+          <p class="description">在心里选定一件物品，不必输入答案。起卦后，看看形状、材质或用途的线索里有没有相近的候选。</p>
+          <div class="inputs" id="cover-inputs"></div>
+          <div class="actions"><button class="primary" id="cover-cast" type="button">起卦取象 <span aria-hidden="true">→</span></button></div>
+          <p class="description mode-note">随机抽三数：前两数除八取上、下卦，第三数除六取动爻；余零作八或六。</p>
+        </div>
+        <div class="card result" id="cover-result" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <p class="method"><strong>射覆说明</strong>　候选来自象意联想，网页无法读出你心中所想。下面的取象方式是本页约定，并非所有流派通用。</p>
+    </section>
+
+    <section id="paper" role="tabpanel" aria-labelledby="tab-paper" hidden>
+      <div class="grid">
+        <div class="card work">
+          <div class="card-head"><div><p class="eyebrow">六爻 · 给写论文的人</p><h2>稿前占</h2></div><span class="counter" id="paper-progress">0 / 6</span></div>
+          <p class="description">想一想手头那篇论文，不用输入内容。起一卦，听一句跟写论文有关的悄悄话。</p>
+          <ol class="lines" id="paper-lines" reversed aria-label="稿前卦象，从上爻至初爻"></ol>
+          <div class="actions">
+            <button class="primary" id="paper-draw" type="button">一键起卦 <span aria-hidden="true">→</span></button>
+            <button class="quiet" id="paper-reset" type="button" disabled>重新起卦</button>
+          </div>
+          <p class="sr-only" id="paper-announcement" role="status"></p>
+        </div>
+        <div class="card result" id="paper-result" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <p class="method"><strong>稿前占说明</strong>　卦象不替编辑写回信，只陪你理理思路。真正的安排，还是听期刊的消息、和伙伴商量。</p>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>占 · ZHAN</span><span>解读仅供文化体验与自我反思，不作为现实决策依据。</span></footer>
+</body>
+</html>
